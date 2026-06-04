@@ -2,7 +2,38 @@
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+
+  <!-- 全局搜索弹窗 -->
+  <SearchModal
+    :is-open="searchOpen"
+    @close="searchOpen = false"
+  />
 </template>
+
+<script setup lang="ts">
+const searchOpen = ref(false)
+
+// 全局 Ctrl+K 快捷键
+function handleGlobalKeydown(e: KeyboardEvent) {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault()
+    searchOpen.value = !searchOpen.value
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('keydown', handleGlobalKeydown)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('keydown', handleGlobalKeydown)
+})
+
+provide('searchOpen', searchOpen)
+provide('toggleSearch', () => {
+  searchOpen.value = !searchOpen.value
+})
+</script>
 
 <style>
 .page-enter-active,

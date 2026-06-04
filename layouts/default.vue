@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen flex flex-col bg-gradient-cute relative overflow-hidden">
     <CuteDecoration />
-    <AppHeader />
+    <AppHeader @search-toggle="toggleSearch" />
 
     <!-- 主内容区域 -->
     <main class="flex-1 pt-20 pb-12 relative z-10">
@@ -28,6 +28,8 @@
 
 <script setup lang="ts">
 const showBackTop = ref(false)
+
+const toggleSearch = inject<() => void>('toggleSearch', () => {})
 
 const handleScroll = () => {
   showBackTop.value = window.scrollY > 400
